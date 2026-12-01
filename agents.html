@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Catalog — agent-kit</title>
+  <meta name="description" content="Catalog of local-first AI agents in agent-kit, starting with music-agent for Apple Music." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar-wrap">
+    <nav class="topbar-pill" aria-label="Primary">
+      <a href="index.html" class="brand">agent-kit</a>
+      <div class="nav-links">
+        <a href="index.html#why-local">Why Local</a>
+        <a href="agents.html" class="nav-active">agent-catalog</a>
+        <a href="index.html#quickstart">Quickstart</a>
+      </div>
+      <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="nav-gh">
+        GitHub ↗
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="container">
+        <p class="kicker">agent-catalog</p>
+        <h1 class="hero-title">
+          Local agents built for <span class="serif-accent">real</span> workflows.
+        </h1>
+        <p class="hero-subtitle">
+          Each agent lives self-contained under <code>agents/</code> with its own instructions, local scripts, safety hooks, and test suite.
+        </p>
+      </div>
+    </section>
+
+    <section class="section catalog-section">
+      <div class="container">
+        <!-- Listed Agent: music-agent -->
+        <article class="catalog-entry">
+          <div class="catalog-meta">
+            <span class="catalog-status">Available</span>
+            <span class="catalog-platform">macOS · Apple Music (Music.app)</span>
+            <span class="catalog-tech">Python 3.10+ · 0 pip deps</span>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-main">
+              <h2 class="catalog-name">music-agent</h2>
+              <p class="catalog-summary">
+                Organizes your <strong>Apple Music</strong> library according to your taste. Exports your favorited tracks from Apple Music, classifies them into canonical subgenres using web evidence and a local SQLite cache, and syncs <code>Grouping</code> tags and additive-only top-level playlists back to Apple Music.
+              </p>
+              <div class="catalog-actions">
+                <a href="index.html#music-agent" class="btn-primary">Interactive Demo</a>
+                <a href="https://github.com/codesss009/agent-kit/tree/main/agents/music-agent" target="_blank" rel="noreferrer" class="catalog-link">View source on GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="catalog-specs">
+              <div class="spec-row">
+                <span class="spec-key">Target App</span>
+                <span class="spec-val">Apple Music (Music.app)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Path</span>
+                <span class="spec-val"><code>agents/music-agent/</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Safety Rails</span>
+                <span class="spec-val"><code>--dry-run</code> · <code>backup_grouping.json</code> · <code>PreToolUse</code> <code>.delete</code> hook</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Run</span>
+                <span class="spec-val"><code>cd agents/music-agent &amp;&amp; agy</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-preview catalog-media">
+            <div class="live-feed-bar">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="live-feed-text" id="liveFeedText">Syncing → Rave Signal · Hard Techno ✓</span>
+              <button type="button" class="expand-btn" id="expandMediaBtn">Expand</button>
+            </div>
+            <figure class="media-frame media-cropped" id="mediaFrame">
+              <img src="assets/music-result-demo.png" alt="Apple Music library organized by music-agent" loading="lazy" />
+              <div class="media-fade" aria-hidden="true"></div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Template Entry -->
+        <article class="catalog-entry">
+          <div class="catalog-meta">
+            <span class="catalog-status status-muted">Template</span>
+            <span class="catalog-platform">Any Local Workflow</span>
+            <span class="catalog-tech">CI Auto-Discovered</span>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-main">
+              <h2 class="catalog-name">agent-template</h2>
+              <p class="catalog-summary">
+                Lightweight starter scaffold for building your next local workflow agent. Copy into <code>agents/&lt;new-agent&gt;/</code>, define your scripts and <code>AGENTS.md</code>, and GitHub Actions automatically discovers your <code>tests/</code>.
+              </p>
+              <div class="catalog-actions">
+                <a href="https://github.com/codesss009/agent-kit/tree/main/templates/agent-template" target="_blank" rel="noreferrer" class="catalog-link">Inspect template on GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="catalog-specs">
+              <div class="spec-row">
+                <span class="spec-key">Path</span>
+                <span class="spec-val"><code>templates/agent-template/</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Includes</span>
+                <span class="spec-val"><code>agent.json</code> · <code>AGENTS.md</code> · <code>test_smoke.py</code></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>agent-kit · MIT License</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

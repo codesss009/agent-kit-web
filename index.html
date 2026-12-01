@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agent-kit — Local Agents for Personal Workflows</title>
+  <meta name="description" content="Local-first AI agents for personal workflows where cloud plugins stop short." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar-wrap">
+    <nav class="topbar-pill" aria-label="Primary">
+      <a href="index.html" class="brand">agent-kit</a>
+      <div class="nav-links">
+        <a href="#why-local">Why Local</a>
+        <a href="agents.html">agent-catalog</a>
+        <a href="#quickstart">Quickstart</a>
+      </div>
+      <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="nav-gh">
+        GitHub ↗
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-First Workflows · Work in Progress</p>
+          <h1 class="hero-title">
+            Agents that actually work inside your <span class="serif-accent">local</span> world.
+          </h1>
+          <p class="hero-subtitle">
+            Cloud plugins lock you into one model and stop at chat suggestions. <code>agent-kit</code> is model-agnostic—run it with <code>opencode</code>, <code>agy</code>, or any free agent CLI to organize your local Apple Music library and personal workflows safely.
+          </p>
+          <div class="hero-actions">
+            <a href="agents.html" class="btn-primary">Explore agent-catalog</a>
+            <button type="button" class="cli-copy-btn" data-copy="git clone https://github.com/codesss009/agent-kit.git">
+              <span class="cli-prompt">$</span>
+              <span>git clone codesss009/agent-kit</span>
+              <span class="copy-badge" aria-live="polite">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal -->
+        <div class="terminal" aria-label="Interactive agent pipeline simulator">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">music-agent — local run</span>
+            <button type="button" class="terminal-replay" id="replayPipeline">Replay</button>
+          </div>
+
+          <div class="terminal-tabs" role="tablist" aria-label="Pipeline stages">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-stage="export">01 Export</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-stage="classify">02 Classify</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-stage="validate">03 Validate</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-stage="apply">04 Dry-Run</button>
+          </div>
+
+          <div class="terminal-body" id="terminalOutput"></div>
+
+          <div class="terminal-foot">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="terminalStatusText">Ready</span>
+            </span>
+            <span class="hook-note">PreToolUse: .delete blocked</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Premise (Instant-scan 3-beat thesis) -->
+    <section id="why-local" class="section">
+      <div class="container premise-grid">
+        <div>
+          <p class="kicker">The Premise</p>
+          <h2 class="section-title">Plugins suggest.<br />Local agents <span class="serif-accent">follow through</span>.</h2>
+        </div>
+
+        <div class="premise-beats">
+          <div class="beat">
+            <span class="beat-num">01</span>
+            <p><strong>Cloud plugins are model-sticky.</strong> Locked to one provider and stuck in chat—they suggest playlists, not organize your Apple Music library.</p>
+          </div>
+          <div class="beat">
+            <span class="beat-num">02</span>
+            <p><strong>Model &amp; CLI agnostic.</strong> Run with any free agent CLI or model—<code>opencode</code>, <code>agy</code>, or local models.</p>
+          </div>
+          <div class="beat">
+            <span class="beat-num">03</span>
+            <p><strong>Works on your real machine.</strong> Reads, tags, and sorts your actual local apps and files.</p>
+          </div>
+          <div class="beat">
+            <span class="beat-num">04</span>
+            <p><strong>Safe before anything writes.</strong> <code>--dry-run</code> previews, JSON backups, and hooks block <code>.delete</code> calls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- music-agent Showcase -->
+    <section id="music-agent" class="section">
+      <div class="container">
+        <div class="showcase-top">
+          <div>
+            <p class="kicker">First Agent</p>
+            <h2 class="section-title"><code>music-agent</code> — your library, tagged your way.</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="music-agent details">
+            <button type="button" class="seg-btn active" data-detail="workflow">How it works</button>
+            <button type="button" class="seg-btn" data-detail="safety">Safety rails</button>
+            <button type="button" class="seg-btn" data-detail="template">Adding agents</button>
+          </div>
+        </div>
+
+        <div class="showcase-split" id="showcaseBody"></div>
+      </div>
+    </section>
+
+    <!-- Quickstart -->
+    <section id="quickstart" class="section">
+      <div class="container quickstart-split">
+        <div>
+          <p class="kicker">Quickstart</p>
+          <h2 class="section-title">Run it locally.</h2>
+          <p class="quickstart-desc">
+            Clone the repo, launch <code>opencode</code>, <code>agy</code>, or any agent CLI inside <code>agents/music-agent</code>, and run the pipeline.
+          </p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span>Terminal</span>
+            <button type="button" class="mini-copy" data-copy="git clone https://github.com/codesss009/agent-kit.git&#10;cd agent-kit/agents/music-agent&#10;agy">Copy</button>
+          </div>
+          <pre><code><span class="c-dim">$</span> git clone https://github.com/codesss009/agent-kit.git
+<span class="c-dim">$</span> cd agent-kit/agents/music-agent
+<span class="c-dim">$</span> agy   <span class="c-dim"># or opencode</span>
+<span class="c-accent">&gt;</span> run the pipeline</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>agent-kit · MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
