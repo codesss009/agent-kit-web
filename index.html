@@ -3,42 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>agent-kit — Local Agents for Personal Workflows</title>
-  <meta name="description" content="Local-first AI agents for personal workflows where cloud plugins stop short." />
+  <title>agent-kit — Local Agents &amp; Native Utilities</title>
+  <meta name="description" content="Local-first AI workflow agents and zero-overhead native macOS utilities built for Antigravity and OpenCode." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-silk" aria-hidden="true"></div>
+  <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <path d="M-120 190 C 260 40, 560 310, 960 150 C 1200 55, 1380 120, 1560 220" stroke="rgba(255,255,255,0.038)" stroke-width="1"/>
+    <path d="M-140 250 C 250 110, 580 365, 980 205 C 1220 110, 1390 175, 1580 280" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <path d="M-160 315 C 240 185, 600 425, 1000 265 C 1240 170, 1410 235, 1600 340" stroke="rgba(232,121,72,0.05)" stroke-width="1"/>
+    <path d="M-140 580 C 220 710, 560 460, 940 610 C 1180 705, 1380 620, 1560 510" stroke="rgba(108,140,255,0.05)" stroke-width="1"/>
+    <path d="M-120 645 C 240 775, 580 525, 960 675 C 1200 770, 1400 685, 1580 575" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    <path d="M-100 710 C 260 840, 600 590, 980 740 C 1220 835, 1420 750, 1600 640" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  </svg>
+  <div class="bg-noise" aria-hidden="true"></div>
+
   <header class="topbar-wrap">
     <nav class="topbar-pill" aria-label="Primary">
       <a href="index.html" class="brand">agent-kit</a>
       <div class="nav-links">
         <a href="#why-local">Why Local</a>
-        <a href="agents.html">agent-catalog</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#music-agent">music-agent</a>
+        <a href="#token-bar">TokenBar</a>
+        <a href="agents.html">Catalog</a>
       </div>
       <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="nav-gh">
-        GitHub ↗
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        <span>GitHub ↗</span>
       </a>
     </nav>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Beat 1: Stacked Editorial Intro + Panoramic Stage -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Local-First Workflows · Work in Progress</p>
+      <div class="container">
+        <div class="hero-intro">
+          <p class="eyebrow">Local-First Agents &amp; Native Utilities · macOS</p>
           <h1 class="hero-title">
-            Agents that actually work inside your <span class="serif-accent">local</span> world.
+            Software built for your <span class="serif-accent">local</span> world.
           </h1>
           <p class="hero-subtitle">
-            Cloud plugins lock you into one model and stop at chat suggestions. <code>agent-kit</code> is model-agnostic—run it with <code>opencode</code>, <code>agy</code>, or any free agent CLI to organize your local Apple Music library and personal workflows safely.
+            Cloud plugins lock you into one provider and stop at chat suggestions. <code>agent-kit</code> pairs model-agnostic workflow agents like <code>music-agent</code> with zero-token native utilities like <code>TokenBar</code>—built to run alongside <code>agy</code> and <code>opencode</code>.
           </p>
           <div class="hero-actions">
-            <a href="agents.html" class="btn-primary">Explore agent-catalog</a>
+            <a href="agents.html" class="btn-primary">Explore Catalog</a>
             <button type="button" class="cli-copy-btn" data-copy="git clone https://github.com/codesss009/agent-kit.git">
               <span class="cli-prompt">$</span>
               <span>git clone codesss009/agent-kit</span>
@@ -47,71 +62,127 @@
           </div>
         </div>
 
-        <!-- Interactive Terminal -->
-        <div class="terminal" aria-label="Interactive agent pipeline simulator">
+        <!-- Panoramic Full-Width Stage -->
+        <div class="hero-stage" aria-label="Interactive agent-kit workspace preview">
           <div class="terminal-bar">
             <div class="terminal-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="terminal-title">music-agent — local run</span>
+            <div class="stage-switcher" role="tablist" aria-label="Active hero project">
+              <button type="button" class="stage-switch-btn active" data-hero-project="music-agent">music-agent</button>
+              <button type="button" class="stage-switch-btn" data-hero-project="token-bar">TokenBar</button>
+            </div>
             <button type="button" class="terminal-replay" id="replayPipeline">Replay</button>
           </div>
 
-          <div class="terminal-tabs" role="tablist" aria-label="Pipeline stages">
-            <button class="tab-btn active" role="tab" aria-selected="true" data-stage="export">01 Export</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-stage="classify">02 Classify</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-stage="validate">03 Validate</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-stage="apply">04 Dry-Run</button>
+          <div id="heroMusicPane" class="panoramic-music-grid">
+            <div class="panoramic-left">
+              <div class="terminal-tabs" role="tablist" aria-label="Pipeline stages">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-stage="export">01 Export</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-stage="classify">02 Classify</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-stage="validate">03 Validate</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-stage="apply">04 Dry-Run</button>
+              </div>
+              <div class="terminal-body" id="terminalOutput"></div>
+            </div>
+
+            <aside class="panoramic-inspector" aria-label="Stage runtime specification">
+              <div>
+                <p class="inspector-kicker">Runtime Guarantees</p>
+                <ul class="inspector-list">
+                  <li><span>Path</span><span>agents/music-agent/</span></li>
+                  <li><span>Deps</span><span>0 pip · Python 3.10+</span></li>
+                  <li><span>Cache</span><span>SQLite (cache.db)</span></li>
+                  <li><span>Backup</span><span>backup_grouping.json</span></li>
+                  <li><span>Hook</span><span>.delete blocked</span></li>
+                </ul>
+              </div>
+              <a href="#music-agent" class="catalog-link">Inspect Apple Music output ↓</a>
+            </aside>
           </div>
 
-          <div class="terminal-body" id="terminalOutput"></div>
+          <div id="heroTokenBarPane" class="hero-tb-panoramic" hidden>
+            <div class="hero-tb-bar">
+              <span>macOS Menu Bar · NSStatusBar + NSPopover</span>
+              <span class="tb-pill">
+                <svg class="tb-gauge-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 11.5A6 6 0 1 1 13.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M8 9.2L11.2 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <circle cx="8" cy="9.5" r="1" fill="currentColor"/>
+                </svg>
+                <span>82% · 1.8M</span>
+              </span>
+            </div>
+
+            <div class="hero-tb-cols">
+              <div class="hero-tb-stat">
+                <span class="hero-tb-stat-label">Antigravity (agy)</span>
+                <strong class="hero-tb-stat-val">1.4M tokens today</strong>
+                <span class="hero-tb-stat-sub">5h 82% left · Weekly 64% left</span>
+              </div>
+              <div class="hero-tb-stat">
+                <span class="hero-tb-stat-label">OpenCode</span>
+                <strong class="hero-tb-stat-val">418.0K · $0.84</strong>
+                <span class="hero-tb-stat-sub">91% cache hit · Read-only opencode.db</span>
+              </div>
+              <div class="hero-tb-stat">
+                <span class="hero-tb-stat-label">Footprint</span>
+                <strong class="hero-tb-stat-val">~160 KB Cocoa</strong>
+                <span class="hero-tb-stat-sub">0 LLM tokens · No background daemon</span>
+              </div>
+            </div>
+          </div>
 
           <div class="terminal-foot">
             <span class="status-pill">
               <span class="status-dot" aria-hidden="true"></span>
               <span id="terminalStatusText">Ready</span>
             </span>
-            <span class="hook-note">PreToolUse: .delete blocked</span>
+            <span class="hook-note" id="heroFootNote">PreToolUse: .delete blocked</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- The Premise (Instant-scan 3-beat thesis) -->
+    <!-- Beat 2: Unboxed 3-Column Typographic Flow -->
     <section id="why-local" class="section">
-      <div class="container premise-grid">
-        <div>
+      <div class="container">
+        <div class="premise-statement">
           <p class="kicker">The Premise</p>
-          <h2 class="section-title">Plugins suggest.<br />Local agents <span class="serif-accent">follow through</span>.</h2>
+          <h2 class="section-title">Plugins suggest. Local tools <span class="serif-accent">follow through</span>.</h2>
+          <p class="premise-sub">
+            Built around deterministic local I/O, bounded reasoning, and zero-overhead native observability—without provider lock-in.
+          </p>
         </div>
 
-        <div class="premise-beats">
-          <div class="beat">
-            <span class="beat-num">01</span>
-            <p><strong>Cloud plugins are model-sticky.</strong> Locked to one provider and stuck in chat—they suggest playlists, not organize your Apple Music library.</p>
+        <div class="thesis-columns">
+          <div class="thesis-col thesis-col-warm">
+            <span class="thesis-num">01 · DETERMINISTIC I/O</span>
+            <h3>Real apps, not chat text</h3>
+            <p>Batch JXA exports and read-only SQLite queries operate directly on your Apple Music library and local agent stores instead of generating disposable chat suggestions.</p>
           </div>
-          <div class="beat">
-            <span class="beat-num">02</span>
-            <p><strong>Model &amp; CLI agnostic.</strong> Run with any free agent CLI or model—<code>opencode</code>, <code>agy</code>, or local models.</p>
+
+          <div class="thesis-col">
+            <span class="thesis-num">02 · EXPLICIT GUARDRAILS</span>
+            <h3>Safe before anything writes</h3>
+            <p>Strict <code>labels.json</code> validation, <code>--dry-run</code> diffs, <code>backup_grouping.json</code> snapshots, and a <code>PreToolUse</code> hook that blocks <code>.delete</code> calls.</p>
           </div>
-          <div class="beat">
-            <span class="beat-num">03</span>
-            <p><strong>Works on your real machine.</strong> Reads, tags, and sorts your actual local apps and files.</p>
-          </div>
-          <div class="beat">
-            <span class="beat-num">04</span>
-            <p><strong>Safe before anything writes.</strong> <code>--dry-run</code> previews, JSON backups, and hooks block <code>.delete</code> calls.</p>
+
+          <div class="thesis-col thesis-col-cool">
+            <span class="thesis-num">03 · ZERO-TOKEN OBSERVABILITY</span>
+            <h3>Model &amp; CLI agnostic</h3>
+            <p>Run agents with <code>agy</code>, <code>opencode</code>, or local models—and monitor daily per-model token burn, cache hit ratio, and quotas with a ~160 KB native binary.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- music-agent Showcase -->
+    <!-- Beat 3: music-agent Wide Gallery Showcase -->
     <section id="music-agent" class="section">
       <div class="container">
         <div class="showcase-top">
           <div>
-            <p class="kicker">First Agent</p>
+            <p class="kicker kicker-warm">Agent · 01</p>
             <h2 class="section-title"><code>music-agent</code> — your library, tagged your way.</h2>
           </div>
           <div class="segmented" role="tablist" aria-label="music-agent details">
@@ -121,41 +192,242 @@
           </div>
         </div>
 
-        <div class="showcase-split" id="showcaseBody"></div>
+        <div id="musicGalleryBody"></div>
       </div>
     </section>
 
-    <!-- Quickstart -->
-    <section id="quickstart" class="section">
-      <div class="container quickstart-split">
-        <div>
-          <p class="kicker">Quickstart</p>
-          <h2 class="section-title">Run it locally.</h2>
-          <p class="quickstart-desc">
-            Clone the repo, launch <code>opencode</code>, <code>agy</code>, or any agent CLI inside <code>agents/music-agent</code>, and run the pipeline.
+    <!-- Beat 4: TokenBar Centered macOS Spotlight Vignette -->
+    <section id="token-bar" class="section">
+      <div class="container">
+        <div class="centered-head">
+          <p class="kicker">Utility · 01</p>
+          <h2 class="section-title"><code>TokenBar</code> — live tokens &amp; quotas in your menu bar.</h2>
+          <p class="centered-desc">
+            A pure Objective-C / Cocoa accessory app showing today's uncached input, cache read, hit ratio, thinking tokens, cost, and Antigravity 5h &amp; weekly limits.
           </p>
+          <div class="segmented" role="tablist" aria-label="TokenBar views">
+            <button type="button" class="seg-btn seg-btn-cool active" data-tb-tab="widget">Interactive Widget</button>
+            <button type="button" class="seg-btn seg-btn-cool" data-tb-tab="architecture">Architecture</button>
+            <button type="button" class="seg-btn seg-btn-cool" data-tb-tab="install">Build &amp; Test</button>
+          </div>
         </div>
 
-        <div class="code-panel">
-          <div class="code-bar">
-            <span>Terminal</span>
-            <button type="button" class="mini-copy" data-copy="git clone https://github.com/codesss009/agent-kit.git&#10;cd agent-kit/agents/music-agent&#10;agy">Copy</button>
+        <div class="spotlight-wrap">
+          <div id="tokenBarWidgetPane">
+            <div class="macos-vignette" aria-label="Interactive TokenBar macOS menu bar preview">
+              <div class="macos-menubar">
+                <div class="menubar-left">
+                  <span aria-hidden="true"></span>
+                  <span class="menubar-app">TokenBar</span>
+                  <span>Window</span>
+                </div>
+                <div class="menubar-right">
+                  <span class="tb-pill" id="tbMenuPill">
+                    <svg class="tb-gauge-icon" id="tbGaugeIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M2.5 11.5A6 6 0 1 1 13.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                      <path d="M8 9.2L11.2 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                      <circle cx="8" cy="9.5" r="1" fill="currentColor"/>
+                    </svg>
+                    <span id="tbMenuPillText">82% · 1.8M</span>
+                  </span>
+                  <span>Sat 9:20 PM</span>
+                </div>
+              </div>
+
+              <div class="macos-popover-well">
+                <div class="tb-popover">
+                  <div class="tb-pop-head">
+                    <span class="tb-pop-title">TokenBar</span>
+                    <span class="tb-pop-meta">
+                      <span id="tbUpdatedTime">9:20 PM</span>
+                      <button type="button" class="tb-refresh-btn" id="tbRefreshBtn" title="Refresh snapshot" aria-label="Refresh snapshot">↻</button>
+                    </span>
+                  </div>
+
+                  <div class="tb-pop-scroll">
+                    <div class="tb-section-head">
+                      <span>Antigravity</span>
+                      <span class="tb-mono-muted">Today: 1.4M</span>
+                    </div>
+
+                    <div class="tb-card tb-quota-card">
+                      <div class="tb-quota-item">
+                        <div class="tb-quota-top">
+                          <span class="tb-label">5-Hour Limit</span>
+                          <span class="tb-quota-meta"><strong class="tb-status-ok" id="tbFivePct">82% left</strong> · <span id="tbFiveReset">resets 3h 42m</span></span>
+                        </div>
+                        <div class="tb-bar"><span class="tb-bar-fill tb-fill-ok" id="tbFiveBar" style="width: 82%"></span></div>
+                      </div>
+                      <div class="tb-quota-item">
+                        <div class="tb-quota-top">
+                          <span class="tb-label">Weekly Limit</span>
+                          <span class="tb-quota-meta"><strong class="tb-status-ok">64% left</strong> · resets 4d 11h</span>
+                        </div>
+                        <div class="tb-bar"><span class="tb-bar-fill tb-fill-ok" style="width: 64%"></span></div>
+                      </div>
+                    </div>
+
+                    <div class="tb-card tb-model-card">
+                      <div class="tb-model-top">
+                        <span class="tb-model-name">gemini-4-hydrogen</span>
+                        <span class="tb-model-total">1.1M</span>
+                      </div>
+                      <div class="tb-model-sub">
+                        <span>In: 84.2K · Cache: 980.0K (92% hit)</span>
+                        <span>Out: 38.4K (think 14.2K)</span>
+                      </div>
+                    </div>
+
+                    <div class="tb-card tb-model-card">
+                      <div class="tb-model-top">
+                        <span class="tb-model-name">gemini-3-flash</span>
+                        <span class="tb-model-total">312.4K</span>
+                      </div>
+                      <div class="tb-model-sub">
+                        <span>In: 41.0K · Cache: 248.0K (86% hit)</span>
+                        <span>Out: 23.4K</span>
+                      </div>
+                    </div>
+
+                    <div class="tb-section-head tb-section-gap">
+                      <span>OpenCode</span>
+                      <span class="tb-mono-muted">Today: 418.0K</span>
+                    </div>
+
+                    <div class="tb-card tb-model-card">
+                      <div class="tb-model-top">
+                        <span class="tb-model-name">claude-sonnet-4</span>
+                        <span class="tb-model-right">
+                          <span class="tb-cost">$0.84</span>
+                          <span class="tb-model-total">418.0K</span>
+                        </span>
+                      </div>
+                      <div class="tb-model-sub">
+                        <span>In: 36.2K · Cache: 356.0K (91% hit)</span>
+                        <span>Out: 25.8K (think 8.1K)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tb-pop-total">
+                    <span>Combined Today</span>
+                    <strong>1.8M tokens</strong>
+                  </div>
+
+                  <div class="tb-pop-foot">
+                    <select class="tb-style-select" id="tbStyleSelect" aria-label="Menu bar pill style">
+                      <option value="both" selected>5h % + Tokens</option>
+                      <option value="tokens">Tokens Only</option>
+                      <option value="quota">5h % Only</option>
+                    </select>
+                    <span class="tb-quit-pill">Quit</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-controls">
+                <span>Simulate quota threshold:</span>
+                <div class="quota-sim-pills" role="group" aria-label="Simulate quota threshold">
+                  <button type="button" class="quota-pill-btn active" data-quota-sim="healthy">82%</button>
+                  <button type="button" class="quota-pill-btn" data-quota-sim="warn">38%</button>
+                  <button type="button" class="quota-pill-btn" data-quota-sim="danger">14%</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <pre><code><span class="c-dim">$</span> git clone https://github.com/codesss009/agent-kit.git
-<span class="c-dim">$</span> cd agent-kit/agents/music-agent
-<span class="c-dim">$</span> agy   <span class="c-dim"># or opencode</span>
-<span class="c-accent">&gt;</span> run the pipeline</code></pre>
+
+          <div id="tokenBarCodePane" hidden></div>
+
+          <div class="callout-strip">
+            <div class="callout-item">
+              <span>Bundle Size</span>
+              <strong>~160 KB Mach-O</strong>
+            </div>
+            <div class="callout-item">
+              <span>Memory / Idle CPU</span>
+              <strong>~34 MB · 0% CPU</strong>
+            </div>
+            <div class="callout-item">
+              <span>Token Overhead</span>
+              <strong>0 LLM Tokens</strong>
+            </div>
+            <div class="callout-item">
+              <span>Lifecycle</span>
+              <strong>No daemon (LSUIElement)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 5: Compact Centered Command Dock -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="quickstart-dock">
+          <div class="quickstart-dock-head">
+            <div>
+              <p class="kicker">Quickstart</p>
+              <h2 class="section-title">Run it locally.</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Quickstart target">
+              <button type="button" class="seg-btn active" data-quickstart="music-agent">music-agent</button>
+              <button type="button" class="seg-btn" data-quickstart="token-bar">TokenBar</button>
+              <button type="button" class="seg-btn" data-quickstart="tests">Tests</button>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-bar">
+              <span id="quickstartLabel">Terminal · agents/music-agent</span>
+              <button type="button" class="mini-copy" id="quickstartCopyBtn" data-copy="git clone https://github.com/codesss009/agent-kit.git&#10;cd agent-kit/agents/music-agent&#10;agy">Copy</button>
+            </div>
+            <pre id="quickstartCode"></pre>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>agent-kit · MIT License</span>
-      <div class="footer-links">
-        <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu</a>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a href="index.html" class="brand">agent-kit</a>
+          <p class="footer-desc">
+            Local-first workflow agents &amp; zero-token native utilities—built for real macOS apps and agent CLIs, not chat windows.
+          </p>
+          <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="footer-repo-pill">
+            <span>codesss009/agent-kit</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Suite</h4>
+            <ul>
+              <li><a href="#music-agent">music-agent</a></li>
+              <li><a href="#token-bar">TokenBar</a></li>
+              <li><a href="agents.html">Catalog</a></li>
+              <li><a href="https://github.com/codesss009/agent-kit/tree/main/templates/agent-template" target="_blank" rel="noreferrer">agent-template ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Project</h4>
+            <ul>
+              <li><a href="#why-local">Why Local</a></li>
+              <li><a href="#quickstart">Quickstart</a></li>
+              <li><a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+              <li><a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>MIT License · Python 3.10+ &amp; Objective-C / Cocoa</span>
+        <a href="#" class="footer-top-link">Back to top ↑</a>
       </div>
     </div>
   </footer>

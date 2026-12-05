@@ -3,24 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent Catalog — agent-kit</title>
-  <meta name="description" content="Catalog of local-first AI agents in agent-kit, starting with music-agent for Apple Music." />
+  <title>Catalog — agent-kit</title>
+  <meta name="description" content="Catalog of local-first AI agents and native utilities in agent-kit: music-agent for Apple Music and TokenBar for Antigravity & OpenCode." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-silk" aria-hidden="true"></div>
+  <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <path d="M-120 190 C 260 40, 560 310, 960 150 C 1200 55, 1380 120, 1560 220" stroke="rgba(255,255,255,0.038)" stroke-width="1"/>
+    <path d="M-140 250 C 250 110, 580 365, 980 205 C 1220 110, 1390 175, 1580 280" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <path d="M-160 315 C 240 185, 600 425, 1000 265 C 1240 170, 1410 235, 1600 340" stroke="rgba(232,121,72,0.05)" stroke-width="1"/>
+    <path d="M-140 580 C 220 710, 560 460, 940 610 C 1180 705, 1380 620, 1560 510" stroke="rgba(108,140,255,0.05)" stroke-width="1"/>
+    <path d="M-120 645 C 240 775, 580 525, 960 675 C 1200 770, 1400 685, 1580 575" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+  </svg>
+  <div class="bg-noise" aria-hidden="true"></div>
+
   <header class="topbar-wrap">
     <nav class="topbar-pill" aria-label="Primary">
       <a href="index.html" class="brand">agent-kit</a>
       <div class="nav-links">
         <a href="index.html#why-local">Why Local</a>
-        <a href="agents.html" class="nav-active">agent-catalog</a>
-        <a href="index.html#quickstart">Quickstart</a>
+        <a href="index.html#music-agent">music-agent</a>
+        <a href="index.html#token-bar">TokenBar</a>
+        <a href="agents.html" class="nav-active">Catalog</a>
       </div>
       <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="nav-gh">
-        GitHub ↗
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+        <span>GitHub ↗</span>
       </a>
     </nav>
   </header>
@@ -28,22 +42,30 @@
   <main>
     <section class="catalog-hero">
       <div class="container">
-        <p class="kicker">agent-catalog</p>
+        <p class="kicker">Catalog</p>
         <h1 class="hero-title">
-          Local agents built for <span class="serif-accent">real</span> workflows.
+          Local agents &amp; utilities for <span class="serif-accent">real</span> workflows.
         </h1>
         <p class="hero-subtitle">
-          Each agent lives self-contained under <code>agents/</code> with its own instructions, local scripts, safety hooks, and test suite.
+          Self-contained agents live under <code>agents/</code> and native companion utilities live under <code>utilities/</code>—each with its own docs, scripts, and test suite.
         </p>
+        <div class="catalog-controls">
+          <div class="segmented" role="tablist" aria-label="Filter catalog">
+            <button type="button" class="seg-btn active" data-filter="all">All (3)</button>
+            <button type="button" class="seg-btn" data-filter="agent">Agents (1)</button>
+            <button type="button" class="seg-btn" data-filter="utility">Utilities (1)</button>
+            <button type="button" class="seg-btn" data-filter="template">Templates (1)</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section catalog-section">
       <div class="container">
         <!-- Listed Agent: music-agent -->
-        <article class="catalog-entry">
+        <article class="catalog-entry" data-category="agent">
           <div class="catalog-meta">
-            <span class="catalog-status">Available</span>
+            <span class="catalog-status">Agent · Available</span>
             <span class="catalog-platform">macOS · Apple Music (Music.app)</span>
             <span class="catalog-tech">Python 3.10+ · 0 pip deps</span>
           </div>
@@ -52,7 +74,7 @@
             <div class="catalog-main">
               <h2 class="catalog-name">music-agent</h2>
               <p class="catalog-summary">
-                Organizes your <strong>Apple Music</strong> library according to your taste. Exports your favorited tracks from Apple Music, classifies them into canonical subgenres using web evidence and a local SQLite cache, and syncs <code>Grouping</code> tags and additive-only top-level playlists back to Apple Music.
+                Organizes your <strong>Apple Music</strong> library according to your taste. Exports your favourited tracks with deterministic JXA/<code>osascript</code>, classifies them into canonical subgenres using web evidence and a local SQLite cache, and syncs <code>Grouping</code> tags and additive-only top-level playlists back to Apple Music.
               </p>
               <div class="catalog-actions">
                 <a href="index.html#music-agent" class="btn-primary">Interactive Demo</a>
@@ -71,7 +93,7 @@
               </div>
               <div class="spec-row">
                 <span class="spec-key">Safety Rails</span>
-                <span class="spec-val"><code>--dry-run</code> · <code>backup_grouping.json</code> · <code>PreToolUse</code> <code>.delete</code> hook</span>
+                <span class="spec-val"><code>--dry-run</code> · <code>backup_grouping.json</code> · <code>.delete</code> hook</span>
               </div>
               <div class="spec-row">
                 <span class="spec-key">Run</span>
@@ -93,8 +115,73 @@
           </div>
         </article>
 
+        <!-- Listed Utility: token-bar (TokenBar) -->
+        <article class="catalog-entry" data-category="utility">
+          <div class="catalog-meta">
+            <span class="catalog-status status-utility">Utility · Available</span>
+            <span class="catalog-platform">macOS 14+ · Antigravity (<code>agy</code>) &amp; OpenCode</span>
+            <span class="catalog-tech">Objective-C / Cocoa · ~160 KB · 0 LLM tokens</span>
+          </div>
+
+          <div class="catalog-row">
+            <div class="catalog-main">
+              <h2 class="catalog-name">token-bar <span class="catalog-alias">(TokenBar)</span></h2>
+              <p class="catalog-summary">
+                Lightweight native macOS menu bar widget (<code>NSStatusBar</code> + <code>NSPopover</code>) showing daily per-model uncached input, cache read, cache hit ratio, output, thinking tokens, cost, and Antigravity 5-hour &amp; weekly remaining limits across <strong>Antigravity (<code>agy</code>)</strong> and <strong>OpenCode</strong>. Compiled Mach-O accessory app (<code>LSUIElement</code>) with zero external dependencies and no background daemon.
+              </p>
+              <div class="catalog-actions">
+                <a href="index.html#token-bar" class="btn-primary">Interactive Preview</a>
+                <a href="https://github.com/codesss009/agent-kit/tree/main/utilities/token-bar" target="_blank" rel="noreferrer" class="catalog-link">View source on GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="catalog-specs">
+              <div class="spec-row">
+                <span class="spec-key">Sources</span>
+                <span class="spec-val">Read-only SQLite + <code>agy usage --json</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Path</span>
+                <span class="spec-val"><code>utilities/token-bar/</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Footprint</span>
+                <span class="spec-val"><code>~160 KB</code> bundle · <code>~34 MB</code> RAM · <code>0%</code> idle CPU</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Build &amp; Run</span>
+                <span class="spec-val"><code>./scripts/build_app.sh &amp;&amp; open dist/TokenBar.app</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-preview catalog-media">
+            <div class="live-feed-bar">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="live-feed-text">Menu Bar Pill: 82% · 1.8M &nbsp;|&nbsp; Antigravity 5h: 82% left · Weekly: 64% left &nbsp;|&nbsp; OpenCode: $0.84 today</span>
+            </div>
+            <div class="tokenbar-summary-grid">
+              <div class="tb-mini-card">
+                <span class="tb-mini-label">Antigravity Today</span>
+                <strong class="tb-mini-val">1.4M tokens</strong>
+                <span class="tb-mini-sub">5h 82% left (resets 3h 42m) · Weekly 64% left</span>
+              </div>
+              <div class="tb-mini-card">
+                <span class="tb-mini-label">OpenCode Today</span>
+                <strong class="tb-mini-val">418.0K tokens · $0.84</strong>
+                <span class="tb-mini-sub">Cache hit 91% · Read-only <code>opencode.db</code></span>
+              </div>
+              <div class="tb-mini-card">
+                <span class="tb-mini-label">Display Modes</span>
+                <strong class="tb-mini-val">5h % + Tokens · Tokens Only · 5h % Only</strong>
+                <span class="tb-mini-sub">Zero LLM tokens · Click Quit exits completely</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Template Entry -->
-        <article class="catalog-entry">
+        <article class="catalog-entry" data-category="template">
           <div class="catalog-meta">
             <span class="catalog-status status-muted">Template</span>
             <span class="catalog-platform">Any Local Workflow</span>
@@ -129,12 +216,45 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>agent-kit · MIT License</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu</a>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a href="index.html" class="brand">agent-kit</a>
+          <p class="footer-desc">
+            Local-first workflow agents &amp; zero-token native utilities—built for real macOS apps and agent CLIs, not chat windows.
+          </p>
+          <a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer" class="footer-repo-pill">
+            <span>codesss009/agent-kit</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Suite</h4>
+            <ul>
+              <li><a href="index.html#music-agent">music-agent</a></li>
+              <li><a href="index.html#token-bar">TokenBar</a></li>
+              <li><a href="agents.html">Catalog</a></li>
+              <li><a href="https://github.com/codesss009/agent-kit/tree/main/templates/agent-template" target="_blank" rel="noreferrer">agent-template ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Project</h4>
+            <ul>
+              <li><a href="index.html#why-local">Why Local</a></li>
+              <li><a href="index.html#quickstart">Quickstart</a></li>
+              <li><a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+              <li><a href="https://sarathch.netlify.app/" target="_blank" rel="noreferrer">Sarath Chennu ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>MIT License · Python 3.10+ &amp; Objective-C / Cocoa</span>
+        <a href="#" class="footer-top-link">Back to top ↑</a>
       </div>
     </div>
   </footer>

@@ -2,8 +2,8 @@ const STAGES = {
   export: {
     status: "Step 1 · Batch export from Music.app",
     lines: [
-      { cls: "term-cmd", text: "$ python3 export.py --favorites --out tracks.json" },
-      { cls: "term-muted", text: "Reading local Apple Music library..." },
+      { cls: "term-cmd", text: "$ python3 music_agent.py export" },
+      { cls: "term-muted", text: "Reading local Apple Music library via JXA..." },
       { cls: "term-ok", text: "✓ Exported 142 favorited tracks in 0.42s" },
       { cls: "term-muted", text: "Sample:" },
       { cls: "", text: '  { "track_id": "T1", "name": "Rave Signal", "artist": "Charlotte de Witte" }' },
@@ -12,7 +12,7 @@ const STAGES = {
   classify: {
     status: "Step 2 · Taste-aligned classification + SQLite cache",
     lines: [
-      { cls: "term-cmd", text: "$ python3 classify_cli.py --tracks tracks.json --cache cache.db" },
+      { cls: "term-cmd", text: "$ python3 music_agent.py next --chunk-size 30" },
       { cls: "term-ok", text: "✓ 118 tracks matched in local SQLite cache" },
       { cls: "term-muted", text: "Resolving 24 new tracks against your labels.json taxonomy..." },
       { cls: "term-ok", text: "✓ 24 classifications written to assignments.json" },
@@ -22,7 +22,7 @@ const STAGES = {
   validate: {
     status: "Step 3 · Verify against your canonical labels",
     lines: [
-      { cls: "term-cmd", text: "$ python3 validate.py --assignments assignments.json --labels labels.json" },
+      { cls: "term-cmd", text: "$ python3 music_agent.py validate --strict" },
       { cls: "term-muted", text: "Checking track IDs and canonical subgenre names..." },
       { cls: "term-ok", text: "✓ 142/142 track IDs verified" },
       { cls: "term-ok", text: "✓ 0 off-taxonomy labels" },
@@ -32,7 +32,7 @@ const STAGES = {
   apply: {
     status: "Step 4 · Dry-run preview before touching Music.app",
     lines: [
-      { cls: "term-cmd", text: "$ python3 apply.py --assignments assignments.json --dry-run" },
+      { cls: "term-cmd", text: "$ python3 music_agent.py apply --dry-run" },
       { cls: "term-warn", text: "=== DRY RUN (no changes written to Music.app) ===" },
       { cls: "", text: "  playlists_planned : 14 additive-only playlists" },
       { cls: "", text: "  backup_snapshot   : backup_grouping.json" },
@@ -41,40 +41,83 @@ const STAGES = {
   },
 };
 
-const SHOWCASE_DETAILS = {
+const MUSIC_GALLERY = {
   workflow: {
-    title: "Sort, tag, and organize your actual library",
-    body: "Instead of generating a disposable playlist in a chat window, music-agent reads your favorited tracks from Music.app, classifies them into subgenres you define in labels.json, and writes Grouping tags and additive-only playlists back locally.",
-    points: [
-      "Zero pip dependencies — pure Python 3.10+ stdlib + AppleScript",
-      "Normalized SQLite cache remembers already-classified artists & tracks",
-      "Interactive review before any Grouping tag or playlist is touched",
-    ],
     media: {
       src: "assets/music-result-demo.png",
       alt: "Apple Music library organized by music-agent with subgenre playlists and Grouping tags",
-      caption: "Real Apple Music output — canonical subgenre playlists & Grouping tags synced locally",
     },
+    columns: [
+      {
+        title: "Vectorized JXA export",
+        body: "Pulls favourited tracks from Music.app in one batch without slow per-track chat tool loops.",
+      },
+      {
+        title: "SQLite artist & release cache",
+        body: "Stores normalized artist/release lookups in cache.db so re-runs only resolve uncached tracks.",
+      },
+      {
+        title: "Additive playlist sync",
+        body: "Writes Grouping tags and creates or updates top-level subgenre playlists without deleting anything.",
+      },
+    ],
   },
   safety: {
-    title: "Explicit safety rails before any local write",
-    body: "Giving an agent write access to your personal library only works if mistakes are hard to make and easy to undo. Every mutation path is guarded by previews, backups, and tool-level hooks.",
-    points: [
-      "--dry-run prints the exact Grouping & playlist diff without writing",
-      "backup_grouping.json snapshots existing tags before any apply",
-      "PreToolUse hook (guard_osascript.py) blocks .delete AppleScript calls",
+    code: `# .agent/hooks/guard_osascript.py\nif ".delete" in command:\n    block("Destructive Music.app operations are disabled")\n\n# Always preview exact diff before writing\n$ python3 music_agent.py validate --strict\n$ python3 music_agent.py apply --dry-run`,
+    columns: [
+      {
+        title: "Strict vocabulary gate",
+        body: "validate.py --strict rejects unknown track IDs or off-taxonomy labels before apply runs.",
+      },
+      {
+        title: "Automatic snapshots",
+        body: "Existing Grouping tags are backed up to backup_grouping.json alongside an apply_log.json audit trail.",
+      },
+      {
+        title: "PreToolUse write guard",
+        body: "guard_osascript.py inspects every shell command and blocks any osascript call containing .delete.",
+      },
     ],
-    code: `# .agent/hooks/guard_osascript.py\nif ".delete" in command:\n    block("Destructive Music.app operations are disabled")\n\n# Always preview first\n$ python3 apply.py --assignments assignments.json --dry-run`,
   },
   template: {
-    title: "Adding future personal workflow agents",
-    body: "agent-kit isn't locked into one rigid architecture—future agents will adapt to whatever local app or file workflow they serve, using templates/agent-template/ as a lightweight starting point.",
-    points: [
-      "Self-contained under agents/<name>/ with its own AGENTS.md & tests/",
-      "GitHub Actions automatically discovers agents/*/tests/",
-      "Shared philosophy: real local utility + human review before writes",
-    ],
     code: `templates/agent-template/\n├── .agent/agents/template-agent/agent.json\n├── AGENTS.md\n├── README.md\n└── tests/test_smoke.py`,
+    columns: [
+      {
+        title: "Self-contained layout",
+        body: "Copy templates/agent-template/ into agents/<new-agent>/ with its own AGENTS.md and scripts.",
+      },
+      {
+        title: "Auto-discovered CI",
+        body: "GitHub Actions automatically discovers and runs tests across every agents/*/tests/ directory.",
+      },
+      {
+        title: "Companion utilities",
+        body: "Native macOS helpers like utilities/token-bar/ live alongside agents under one shared repo.",
+      },
+    ],
+  },
+};
+
+const TOKENBAR_CODE_PANES = {
+  architecture: `# Read-only local data sources (0 LLM tokens)\n~/.gemini/antigravity-cli/conversations/*.db   # steps.metadata + gen_metadata protobuf\n~/.local/share/opencode/opencode.db            # session_message (type = 'assistant')\n$ agy usage --json                             # 5-Hour & Weekly quota buckets\n\nutilities/token-bar/src/\n├── Models.h / Models.m                 # Formatting & cacheHitRatio\n├── ProtobufWire.h / ProtobufWire.m     # Zero-dependency protobuf wire reader\n├── Collectors.h / Collectors.m         # Read-only SQLite (?immutable=1) + agy usage\n├── PopoverViewController.h / .m        # AppKit NSVisualEffectView popover\n└── main.m                              # NSStatusBar + 300s timers`,
+  install: `$ cd agent-kit/utilities/token-bar\n$ ./scripts/build_app.sh\n$ open dist/TokenBar.app\n\n# Optional: install into ~/Applications\n$ cp -R dist/TokenBar.app ~/Applications/\n\n# Run native unit tests\n$ clang -O2 -Wall -Wextra -Wno-unused-parameter -fobjc-arc -mmacosx-version-min=14.0 \\\n  -framework Foundation -lsqlite3 \\\n  src/Models.m src/ProtobufWire.m src/Collectors.m tests/TokenBarTests.m \\\n  -o /tmp/TokenBarTests && /tmp/TokenBarTests && rm /tmp/TokenBarTests`,
+};
+
+const QUICKSTART_ITEMS = {
+  "music-agent": {
+    label: "Terminal · agents/music-agent",
+    copy: "git clone https://github.com/codesss009/agent-kit.git\ncd agent-kit/agents/music-agent\nagy",
+    html: `<span class="c-dim">$</span> git clone https://github.com/codesss009/agent-kit.git\n<span class="c-dim">$</span> cd agent-kit/agents/music-agent\n<span class="c-dim">$</span> agy   <span class="c-dim"># or opencode</span>\n<span class="c-accent">&gt;</span> run the pipeline`,
+  },
+  "token-bar": {
+    label: "Terminal · utilities/token-bar",
+    copy: "git clone https://github.com/codesss009/agent-kit.git\ncd agent-kit/utilities/token-bar\n./scripts/build_app.sh && open dist/TokenBar.app",
+    html: `<span class="c-dim">$</span> git clone https://github.com/codesss009/agent-kit.git\n<span class="c-dim">$</span> cd agent-kit/utilities/token-bar\n<span class="c-dim">$</span> ./scripts/build_app.sh\n<span class="c-accent">$</span> open dist/TokenBar.app`,
+  },
+  tests: {
+    label: "Terminal · Run all agent tests",
+    copy: "for dir in agents/*/; do [ -d \"${dir}tests\" ] && (cd \"$dir\" && python3 -m unittest discover -s tests -v); done",
+    html: `<span class="c-dim">$</span> for dir in agents/*/; do\n    [ -d "\${dir}tests" ] &amp;&amp; (cd "$dir" &amp;&amp; python3 -m unittest discover -s tests -v)\n  done`,
   },
 };
 
@@ -85,11 +128,15 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;");
 }
 
-// Terminal tabs & replay
+// Hero Panoramic Stage Switcher + Terminal
 const terminalOutput = document.getElementById("terminalOutput");
 const terminalStatusText = document.getElementById("terminalStatusText");
+const heroFootNote = document.getElementById("heroFootNote");
 const tabButtons = document.querySelectorAll(".tab-btn");
 const replayBtn = document.getElementById("replayPipeline");
+const heroSwitchBtns = document.querySelectorAll("[data-hero-project]");
+const heroMusicPane = document.getElementById("heroMusicPane");
+const heroTokenBarPane = document.getElementById("heroTokenBarPane");
 let replayTimers = [];
 
 function clearAutoPlay() {
@@ -99,7 +146,7 @@ function clearAutoPlay() {
 
 function renderStage(stageKey) {
   const stage = STAGES[stageKey];
-  if (!stage) return;
+  if (!stage || !terminalOutput || !terminalStatusText) return;
 
   tabButtons.forEach((btn) => {
     const active = btn.dataset.stage === stageKey;
@@ -113,12 +160,43 @@ function renderStage(stageKey) {
     .join("");
 }
 
+function setHeroProject(project) {
+  if (!heroMusicPane || !heroTokenBarPane) return;
+  const isMusic = project === "music-agent";
+  heroMusicPane.hidden = !isMusic;
+  heroTokenBarPane.hidden = isMusic;
+  if (replayBtn) replayBtn.hidden = !isMusic;
+
+  heroSwitchBtns.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.heroProject === project);
+  });
+
+  if (terminalStatusText) {
+    terminalStatusText.textContent = isMusic
+      ? STAGES.export.status
+      : "macOS 14+ · Read-only SQLite + agy usage --json";
+  }
+  if (heroFootNote) {
+    heroFootNote.textContent = isMusic
+      ? "PreToolUse: .delete blocked"
+      : "0 LLM tokens · ~160 KB Cocoa app";
+  }
+}
+
 function playSequence() {
   clearAutoPlay();
+  setHeroProject("music-agent");
   ["export", "classify", "validate", "apply"].forEach((key, idx) => {
     replayTimers.push(setTimeout(() => renderStage(key), idx * 1400));
   });
 }
+
+heroSwitchBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    clearAutoPlay();
+    setHeroProject(btn.dataset.heroProject);
+  });
+});
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -131,57 +209,7 @@ if (replayBtn) {
   replayBtn.addEventListener("click", playSequence);
 }
 
-// Showcase tabs
-const showcaseTabs = document.querySelectorAll(".seg-btn");
-const showcaseBody = document.getElementById("showcaseBody");
-
-function renderShowcase(key) {
-  const item = SHOWCASE_DETAILS[key];
-  if (!item) return;
-
-  showcaseTabs.forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.detail === key);
-  });
-
-  const pointsHtml = item.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
-  const rightPane = item.media
-    ? `<div class="live-preview">
-        <div class="live-feed-bar">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span class="live-feed-text" id="liveFeedText">Syncing → Rave Signal · Hard Techno</span>
-          <button type="button" class="expand-btn" id="expandMediaBtn">Expand</button>
-        </div>
-        <figure class="media-frame media-cropped" id="mediaFrame">
-          <img src="${escapeHtml(item.media.src)}" alt="${escapeHtml(item.media.alt)}" loading="lazy" />
-          <div class="media-fade" aria-hidden="true"></div>
-        </figure>
-      </div>`
-    : `<pre class="showcase-code"><code>${escapeHtml(item.code)}</code></pre>`;
-
-  showcaseBody.innerHTML = `
-    <div class="showcase-copy">
-      <h3>${escapeHtml(item.title)}</h3>
-      <p>${escapeHtml(item.body)}</p>
-      <ul class="showcase-points">${pointsHtml}</ul>
-    </div>
-    ${rightPane}
-  `;
-
-  if (item.media) {
-    startLiveFeed();
-    const expandBtn = document.getElementById("expandMediaBtn");
-    const mediaFrame = document.getElementById("mediaFrame");
-    if (expandBtn && mediaFrame) {
-      expandBtn.addEventListener("click", () => {
-        const expanded = mediaFrame.classList.toggle("media-expanded");
-        expandBtn.textContent = expanded ? "Collapse" : "Expand";
-      });
-    }
-  } else {
-    stopLiveFeed();
-  }
-}
-
+// Live feed for music-agent media preview
 const LIVE_EVENTS = [
   "Syncing → Rave Signal · Hard Techno ✓",
   "Syncing → Stick Season · Folk-Pop ✓",
@@ -212,8 +240,201 @@ function startLiveFeed() {
   }, 2200);
 }
 
+function bindLiveMediaControls() {
+  startLiveFeed();
+  const expandBtn = document.getElementById("expandMediaBtn");
+  const mediaFrame = document.getElementById("mediaFrame");
+  if (expandBtn && mediaFrame) {
+    expandBtn.addEventListener("click", () => {
+      const expanded = mediaFrame.classList.toggle("media-expanded");
+      expandBtn.textContent = expanded ? "Collapse" : "Expand";
+    });
+  }
+}
+
+// music-agent Wide Gallery Showcase
+const showcaseTabs = document.querySelectorAll("[data-detail]");
+const musicGalleryBody = document.getElementById("musicGalleryBody");
+
+function renderMusicGallery(key) {
+  const item = MUSIC_GALLERY[key];
+  if (!item || !musicGalleryBody) return;
+
+  showcaseTabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.detail === key);
+  });
+
+  const stageHtml = item.media
+    ? `<div class="live-preview gallery-stage">
+        <div class="live-feed-bar">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-feed-text" id="liveFeedText">Syncing → Rave Signal · Hard Techno ✓</span>
+          <button type="button" class="expand-btn" id="expandMediaBtn">Expand</button>
+        </div>
+        <figure class="media-frame media-cropped" id="mediaFrame">
+          <img src="${escapeHtml(item.media.src)}" alt="${escapeHtml(item.media.alt)}" loading="lazy" />
+          <div class="media-fade" aria-hidden="true"></div>
+        </figure>
+      </div>`
+    : `<pre class="showcase-code gallery-stage"><code>${escapeHtml(item.code)}</code></pre>`;
+
+  const colsHtml = item.columns
+    .map(
+      (col) => `
+      <div class="gallery-spec-item">
+        <h3>${escapeHtml(col.title)}</h3>
+        <p>${escapeHtml(col.body)}</p>
+      </div>`
+    )
+    .join("");
+
+  musicGalleryBody.innerHTML = `${stageHtml}<div class="gallery-specs">${colsHtml}</div>`;
+
+  if (item.media) {
+    bindLiveMediaControls();
+  } else {
+    stopLiveFeed();
+  }
+}
+
 showcaseTabs.forEach((tab) => {
-  tab.addEventListener("click", () => renderShowcase(tab.dataset.detail));
+  tab.addEventListener("click", () => renderMusicGallery(tab.dataset.detail));
+});
+
+// TokenBar Spotlight Vignette + Tabs
+const QUOTA_STATES = {
+  healthy: { pct: 82, reset: "resets 3h 42m", level: "ok" },
+  warn: { pct: 38, reset: "resets 1h 55m", level: "warn" },
+  danger: { pct: 14, reset: "resets 32m", level: "danger" },
+};
+
+let currentQuotaState = QUOTA_STATES.healthy;
+let currentPillStyle = "both";
+
+function getMenuPillText() {
+  const pctStr = `${currentQuotaState.pct}%`;
+  if (currentPillStyle === "tokens") return "1.8M";
+  if (currentPillStyle === "quota") return pctStr;
+  return `${pctStr} · 1.8M`;
+}
+
+function updateTokenBarSimulator() {
+  const pillText = document.getElementById("tbMenuPillText");
+  const gaugeIcon = document.getElementById("tbGaugeIcon");
+  const fivePct = document.getElementById("tbFivePct");
+  const fiveReset = document.getElementById("tbFiveReset");
+  const fiveBar = document.getElementById("tbFiveBar");
+
+  if (pillText) pillText.textContent = getMenuPillText();
+
+  if (gaugeIcon) {
+    gaugeIcon.classList.remove("is-warn", "is-danger");
+    if (currentQuotaState.level === "warn") gaugeIcon.classList.add("is-warn");
+    if (currentQuotaState.level === "danger") gaugeIcon.classList.add("is-danger");
+  }
+
+  if (fivePct) {
+    fivePct.textContent = `${currentQuotaState.pct}% left`;
+    fivePct.className = `tb-status-${currentQuotaState.level}`;
+  }
+
+  if (fiveReset) fiveReset.textContent = currentQuotaState.reset;
+
+  if (fiveBar) {
+    fiveBar.style.width = `${currentQuotaState.pct}%`;
+    fiveBar.className = `tb-bar-fill tb-fill-${currentQuotaState.level}`;
+  }
+}
+
+const tbStyleSelect = document.getElementById("tbStyleSelect");
+if (tbStyleSelect) {
+  tbStyleSelect.addEventListener("change", () => {
+    currentPillStyle = tbStyleSelect.value;
+    updateTokenBarSimulator();
+  });
+}
+
+const quotaSimBtns = document.querySelectorAll("[data-quota-sim]");
+quotaSimBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.quotaSim;
+    if (!QUOTA_STATES[key]) return;
+    currentQuotaState = QUOTA_STATES[key];
+    quotaSimBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    updateTokenBarSimulator();
+  });
+});
+
+const tbRefreshBtn = document.getElementById("tbRefreshBtn");
+const tbUpdatedTime = document.getElementById("tbUpdatedTime");
+if (tbRefreshBtn && tbUpdatedTime) {
+  tbRefreshBtn.addEventListener("click", () => {
+    tbRefreshBtn.classList.add("tb-spin");
+    tbUpdatedTime.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    setTimeout(() => tbRefreshBtn.classList.remove("tb-spin"), 350);
+  });
+}
+
+const tbTabs = document.querySelectorAll("[data-tb-tab]");
+const tbWidgetPane = document.getElementById("tokenBarWidgetPane");
+const tbCodePane = document.getElementById("tokenBarCodePane");
+
+function renderTokenBarTab(key) {
+  if (!tbWidgetPane || !tbCodePane) return;
+  tbTabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.tbTab === key);
+  });
+
+  if (key === "widget") {
+    tbWidgetPane.hidden = false;
+    tbCodePane.hidden = true;
+  } else {
+    tbWidgetPane.hidden = true;
+    tbCodePane.hidden = false;
+    const code = TOKENBAR_CODE_PANES[key] || "";
+    tbCodePane.innerHTML = `<pre class="showcase-code"><code>${escapeHtml(code)}</code></pre>`;
+  }
+}
+
+tbTabs.forEach((tab) => {
+  tab.addEventListener("click", () => renderTokenBarTab(tab.dataset.tbTab));
+});
+
+// Quickstart target switcher
+const quickstartTabs = document.querySelectorAll("[data-quickstart]");
+const quickstartLabel = document.getElementById("quickstartLabel");
+const quickstartCopyBtn = document.getElementById("quickstartCopyBtn");
+const quickstartCode = document.getElementById("quickstartCode");
+
+function renderQuickstart(key) {
+  const item = QUICKSTART_ITEMS[key];
+  if (!item || !quickstartLabel || !quickstartCopyBtn || !quickstartCode) return;
+
+  quickstartTabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.quickstart === key);
+  });
+
+  quickstartLabel.textContent = item.label;
+  quickstartCopyBtn.setAttribute("data-copy", item.copy);
+  quickstartCode.innerHTML = `<code>${item.html}</code>`;
+}
+
+quickstartTabs.forEach((tab) => {
+  tab.addEventListener("click", () => renderQuickstart(tab.dataset.quickstart));
+});
+
+// Catalog filter (agents.html)
+const filterTabs = document.querySelectorAll("[data-filter]");
+const catalogEntries = document.querySelectorAll(".catalog-entry[data-category]");
+
+filterTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.filter;
+    filterTabs.forEach((btn) => btn.classList.toggle("active", btn === tab));
+    catalogEntries.forEach((entry) => {
+      entry.hidden = target !== "all" && entry.dataset.category !== target;
+    });
+  });
 });
 
 // Copy buttons
@@ -235,21 +456,12 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   });
 });
 
-function bindLiveMediaControls() {
-  startLiveFeed();
-  const expandBtn = document.getElementById("expandMediaBtn");
-  const mediaFrame = document.getElementById("mediaFrame");
-  if (expandBtn && mediaFrame) {
-    expandBtn.addEventListener("click", () => {
-      const expanded = mediaFrame.classList.toggle("media-expanded");
-      expandBtn.textContent = expanded ? "Collapse" : "Expand";
-    });
-  }
-}
-
 if (terminalOutput) renderStage("export");
-if (showcaseBody) {
-  renderShowcase("workflow");
+if (musicGalleryBody) {
+  renderMusicGallery("workflow");
 } else if (document.getElementById("liveFeedText")) {
   bindLiveMediaControls();
+}
+if (quickstartCode) {
+  renderQuickstart("music-agent");
 }

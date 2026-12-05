@@ -1,6 +1,6 @@
 # agent-kit-web
 
-Landing page and agent catalog for [`agent-kit`](https://github.com/codesss009/agent-kit).
+Landing page and catalog (agents & utilities) for [`agent-kit`](https://github.com/codesss009/agent-kit).
 
 ## Local Preview
 
